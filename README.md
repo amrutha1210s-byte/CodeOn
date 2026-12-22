@@ -1,16 +1,16 @@
-# 🧬 NucleoVerse
+# NucleoVerse
 
 **NucleoVerse** is an interactive web-based bioinformatics application built to explore and analyze DNA and RNA sequences. It brings essential sequence analysis operations into one platform, combining computational biology concepts with a simple and intuitive user interface.
 
 ---
 
-## 🌟 Overview
+## Overview
 
 DNA and RNA sequences carry the fundamental information of life. NucleoVerse provides a convenient way to examine these sequences and understand their biological characteristics through different analysis tools.
 
 Whether it is identifying nucleotide composition, manipulating sequences, translating codons or detecting Open Reading Frames, NucleoVerse brings these operations together in one place.
 
-## 🚀 Features
+## Features
 
 ### 01 — Basic Sequence Analysis
 Explore the fundamental properties of DNA and RNA sequences.
@@ -45,7 +45,7 @@ Explore potential protein-coding regions across different reading frames.
 - Open Reading Frame (ORF) detection
 - Translation of detected ORFs
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 | Technology | Purpose |
 |---|---|
@@ -54,7 +54,7 @@ Explore potential protein-coding regions across different reading frames.
 | HTML | Webpage structure |
 | CSS | Interface styling |
 
-## 💡 Key Highlights
+## Key Highlights
 
 - Automatic identification of DNA and RNA sequences.
 - Supports IUPAC nucleotide ambiguity codes during sequence validation.
@@ -62,13 +62,13 @@ Explore potential protein-coding regions across different reading frames.
 - Multiple sequence analysis tools integrated into one application.
 - Simple interface designed for easy exploration.
 
-## 🎯 Project Objective
+## Project Objective
 
 NucleoVerse was developed to connect programming with molecular biology by making fundamental bioinformatics operations accessible through an interactive web application.
 
 The project also serves as a practical exploration of Perl programming, web development and computational approaches to biological sequence analysis.
 
-## 👩‍💻 Developer
+## Developer
 
 Developed as a bioinformatics learning and development project.
 
