@@ -1,10 +1,16 @@
-# NucleoVerse
+#  NucleoVerse
 
-**NucleoVerse** is an interactive web-based bioinformatics application built to explore and analyze DNA and RNA sequences. It brings essential sequence analysis operations into one platform, combining computational biology concepts with a simple and intuitive user interface.
+NucleoVerse is an interactive web-based bioinformatics application built to explore and analyze DNA and RNA sequences. It brings essential sequence analysis operations into one platform, combining computational biology concepts with a simple and intuitive user interface.
 
 ---
 ## Check out the website!
 Explore NucleoVerse: https://nucleoverse.onrender.com
+No installation required. Open the website in your browser and start exploring DNA and RNA sequences!
+
+## Check out the website!
+
+Explore NucleoVerse: **[https://nucleoverse.onrender.com](https://nucleoverse.onrender.com)**
+
 No installation required. Open the website in your browser and start exploring DNA and RNA sequences!
 
 ## Overview
@@ -16,6 +22,7 @@ Whether it is identifying nucleotide composition, manipulating sequences, transl
 ## Features
 
 ### 01 — Basic Sequence Analysis
+
 Explore the fundamental properties of DNA and RNA sequences.
 
 - Automatic DNA/RNA sequence identification
@@ -26,6 +33,7 @@ Explore the fundamental properties of DNA and RNA sequences.
 - AT/AU content and percentage
 
 ### 02 — Sequence Manipulation
+
 Perform essential sequence transformation operations.
 
 - Reverse sequence
@@ -33,6 +41,7 @@ Perform essential sequence transformation operations.
 - Reverse complement sequence
 
 ### 03 — Codon & Protein Analysis
+
 Explore the relationship between nucleotide sequences and proteins.
 
 - Codon identification
@@ -41,6 +50,7 @@ Explore the relationship between nucleotide sequences and proteins.
 - Identification of incomplete trailing nucleotides
 
 ### 04 — Six-Frame ORF Detection
+
 Explore potential protein-coding regions across different reading frames.
 
 - Analysis of all six reading frames
@@ -50,12 +60,14 @@ Explore potential protein-coding regions across different reading frames.
 
 ## Technology Stack
 
-| Technology | Purpose |
+| **Technology** | **Purpose** |
 |---|---|
 | Perl | Core programming language |
 | Mojolicious | Web application framework |
 | HTML | Webpage structure |
 | CSS | Interface styling |
+| Docker | Application containerization |
+| Render | Cloud deployment |
 
 ## Key Highlights
 
