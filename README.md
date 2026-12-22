@@ -3,6 +3,9 @@
 **NucleoVerse** is an interactive web-based bioinformatics application built to explore and analyze DNA and RNA sequences. It brings essential sequence analysis operations into one platform, combining computational biology concepts with a simple and intuitive user interface.
 
 ---
+## Check out the website!
+Explore NucleoVerse: https://nucleoverse.onrender.com
+No installation required. Open the website in your browser and start exploring DNA and RNA sequences!
 
 ## Overview
 
