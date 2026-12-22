@@ -1,0 +1,37 @@
+% layout 'default';
+% title 'NucleoVerse';
+<header>
+    <h1>NucleoVerse</h1>
+    <p>Into the world of nucleotides</p>
+</header>
+<main>
+    <section class="features">
+    <h2>Features I Got!</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>ANALYSE</h3>
+            <p>Analyzed genetic sequences by calculating nucleotide counts, total length, and GC percentages.</p>
+        </div>
+        <div class="feature-card">
+            <h3>TRANSFORM</h3>
+            <p>Execute reverse, complement, and reverse-complement transformations on biological sequences.</p>
+        </div>
+        <div class="feature-card">
+            <h3>TRANSLATE</h3>
+            <p>Translate the sequences and detect codons, their counts.</p>
+        </div>
+        <div class="feature-card">
+            <h3>ORF</h3>
+            <p>Detect and extract open reading frames across sequences.</p>
+        </div>
+    </div>
+</section>
+<section>
+        <a href="/analysis" class="explore-btn">
+          EXPLORE
+        </a>
+    </section>
+</main>
+<footer>
+    <p>© 2026 NucleoVerse. All rights reserved.</p>
+</footer>

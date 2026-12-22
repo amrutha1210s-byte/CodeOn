@@ -1,0 +1,7 @@
+.git
+.gitignore
+code_on.yml
+*.code-workspace
+.env
+.env.*
+*.log

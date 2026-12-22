@@ -1,0 +1,243 @@
+% layout 'default';
+% title 'Sequence Analysis';
+% my $sequence = stash('sequence') // '';
+% my $validation = stash('validation');
+% my $reverse_result = stash('reverse_result');
+% my $complement_result = stash('complement_result');
+% my $reverse_complement_result = stash('reverse_complement_result');
+% my $codon_result = stash('codon_result');
+% my $codon_count_result = stash('codon_count_result');
+% my $protein_result = stash('protein_result');
+% my $orf_result = stash('orf_result');
+<header>
+    <h1>NucleoVerse</h1>
+</header>
+<main>
+    <section>
+        <h2>Sequence Analysis</h2>
+        <form action="/analysis" method="post">
+            <label for="sequence">Enter Your Sequence:</label>
+            <textarea
+                id="sequence"
+                name="sequence"
+                rows="8"
+                placeholder="Example: ATGCGTACGTAG..."
+            ><%= $sequence %></textarea>
+            <div class="analysis-buttons">
+                <button type="submit" class="analyze-btn">
+                    Letss Goo!
+                </button>
+                <button type="button" class="sample-btn" onclick="loadSampleDNA()">
+                    Sample DNA
+                </button>
+                <button type="button" class="sample-btn" onclick="loadSampleRNA()">
+                    Sample RNA
+                </button>
+            </div>
+        </form>
+    </section>
+    % if (defined $validation) {
+        <section class="results-section">
+            <h2>Analysis Results</h2>
+            % if ($validation->{valid}) {
+                <p><strong>Sequence Status:</strong> Valid</p>
+                <div class="result-card">
+                    <h3>Basic Sequence Analysis</h3>
+                    <p>
+                        <strong>Sequence Type:</strong>
+                        <%= $validation->{type} %>
+                    </p>
+                    <p>
+                        <strong>Sequence Length:</strong>
+                        <%= $validation->{length} %>
+                    </p>
+                    <p><%= $validation->{message} %></p>
+                    % if ($validation->{analysis_eligible}) {
+                        <h3>Nucleotide Statistics</h3>
+                        <div class="inline-counts nucleotide-counts">
+                            <span class="count-item">
+                                <strong>A COUNT:</strong>
+                                <%= $validation->{a_count} %>
+                            </span>
+                            <span class="count-item">
+                                <strong>G COUNT:</strong>
+                                <%= $validation->{g_count} %>
+                            </span>
+                            <span class="count-item">
+                                <strong>C COUNT:</strong>
+                                <%= $validation->{c_count} %>
+                            </span>
+                            % if ($validation->{type} eq "DNA") {
+                                <span class="count-item">
+                                    <strong>T COUNT:</strong>
+                                    <%= $validation->{t_count} %>
+                                </span>
+                            % } elsif ($validation->{type} eq "RNA") {
+                                <span class="count-item">
+                                    <strong>U COUNT:</strong>
+                                    <%= $validation->{u_count} %>
+                                </span>
+                            % }
+                        </div>
+                        <h3>GC and AT/AU Statistics</h3>
+                        <div class="stats-row">
+                            <div class="stats-box">
+                                <span class="count-item">
+                                    <strong>GC COUNT:</strong>
+                                    <%= $validation->{gc_count} %>
+                                </span>
+                                <span class="count-item">
+                                    <strong>GC CONTENT:</strong>
+                                    <%= sprintf("%.2f", $validation->{gc_percentage}) %>%
+                                </span>
+                            </div>
+                            % if ($validation->{type} eq "DNA") {
+                                <div class="stats-box">
+                                    <span class="count-item">
+                                        <strong>AT COUNT:</strong>
+                                        <%= $validation->{at_count} %>
+                                    </span>
+                                    <span class="count-item">
+                                        <strong>AT CONTENT:</strong>
+                                        <%= sprintf("%.2f", $validation->{at_percentage}) %>%
+                                    </span>
+                                </div>
+                            % } elsif ($validation->{type} eq "RNA") {
+                                <div class="stats-box">
+                                    <span class="count-item">
+                                        <strong>AU COUNT:</strong>
+                                        <%= $validation->{au_count} %>
+                                    </span>
+                                    <span class="count-item">
+                                        <strong>AU CONTENT:</strong>
+                                        <%= sprintf("%.2f", $validation->{au_percentage}) %>%
+                                    </span>
+                                </div>
+                            % }
+                        </div>
+                    % }
+                </div>
+                % if ($validation->{analysis_eligible}) {
+                    <div class="result-card">
+                        <h3>Sequence Manipulation</h3>
+                        % if (defined $reverse_result && $reverse_result->{valid}) {
+                            <p><strong>Reverse Sequence:</strong></p>
+                            <p class="sequence-output">
+                                <%= $reverse_result->{reversed} %>
+                            </p>
+                        % }
+                        % if (defined $complement_result && $complement_result->{valid}) {
+                            <p><strong>Complement Sequence:</strong></p>
+                            <p class="sequence-output">
+                                <%= $complement_result->{complement} %>
+                            </p>
+                        % }
+                        % if (defined $reverse_complement_result && $reverse_complement_result->{valid}) {
+                            <p><strong>Reverse Complement:</strong></p>
+                            <p class="sequence-output">
+                                <%= $reverse_complement_result->{reverse_complement} %>
+                            </p>
+                        % }
+                    </div>
+                    <div class="result-card">
+                        <h3>Codon & Protein Analysis</h3>
+                        % if (defined $codon_result && $codon_result->{valid}) {
+                            <p><strong>Identified Codons:</strong></p>
+                            <p class="sequence-output">
+                                <%= join(" - ", @{$codon_result->{codons}}) %>
+                            </p>
+                            % if (length $codon_result->{incomplete}) {
+                                <p>
+                                    <strong>Incomplete Nucleotides:</strong>
+                                    <%= $codon_result->{incomplete} %>
+                                </p>
+                            % } else {
+                                <p>
+                                    <strong>Incomplete Nucleotides:</strong>
+                                    None
+                                </p>
+                            % }
+                            % if (defined $codon_count_result && $codon_count_result->{valid}) {
+                                <p><strong>Codon Counts:</strong></p>
+                                <div class="inline-counts codon-counts">
+                                    % foreach my $codon (sort keys %{$codon_count_result->{codon_count}}) {
+                                        <span class="count-item">
+                                            <strong><%= $codon %>:</strong>
+                                            <%= $codon_count_result->{codon_count}{$codon} %>
+                                        </span>
+                                    % }
+                                </div>
+                            % }
+                            % if (defined $protein_result && $protein_result->{valid}) {
+                                <p><strong>Translated Protein:</strong></p>
+                                <p class="sequence-output">
+                                    <%= join(" - ", @{$protein_result->{protein}}) %>
+                                </p>
+                                <p>Here * represents a stop codon.</p>
+                            % }
+                        % }
+                    </div>
+                    <div class="result-card">
+                        <h3>Six-Frame ORF Detection</h3>
+                        % if (defined $orf_result && $orf_result->{valid}) {
+                            <p><%= $orf_result->{message} %></p>
+                            % foreach my $frame ("+1", "+2", "+3", "-1", "-2", "-3") {
+                                <div class="reading-frame">
+                                    <h4>Reading Frame <%= $frame %></h4>
+                                    <p><strong>Codons:</strong></p>
+                                    <p class="sequence-output">
+                                        <%= join(" - ", @{$orf_result->{frames}{$frame}}) %>
+                                    </p>
+                                    <p>
+                                        <strong>Incomplete Nucleotides:</strong>
+                                        <%= length($orf_result->{leftovers}{$frame})
+                                            ? $orf_result->{leftovers}{$frame}
+                                            : "None" %>
+                                    </p>
+                                    <p><strong>ORF Result:</strong></p>
+                                    % if (@{$orf_result->{orf_results}{$frame}}) {
+                                        % my $orf_number = 0;
+                                        % foreach my $orf (@{$orf_result->{orf_results}{$frame}}) {
+                                            % $orf_number++;
+                                            <div class="orf-card">
+                                                <h5>ORF <%= $orf_number %></h5>
+                                                <p>
+                                                    <strong>Status:</strong>
+                                                    <%= $orf->{status} %>
+                                                </p>
+                                                <p><strong>ORF Codons:</strong></p>
+                                                <p class="sequence-output">
+                                                    <%= join(" - ", @{$orf->{codons}}) %>
+                                                </p>
+                                                <p><strong>Translated Protein:</strong></p>
+                                                <p class="sequence-output">
+                                                    <%= join(" - ", @{$orf->{protein}}) %>
+                                                </p>
+                                                <p>Here * represents stop codon.</p>
+                                            </div>
+                                        % }
+                                    % } else {
+                                        <p><%= $orf_result->{orf_messages}{$frame} %></p>
+                                    % }
+                                </div>
+                            % }
+                        % } elsif (defined $orf_result) {
+                            <p><%= $orf_result->{message} %></p>
+                        % }
+                    </div>
+                % }
+            % } else {
+                <p><strong>Sequence Status:</strong> Invalid</p>
+                <p><%= $validation->{message} %></p>
+            % }
+        </section>
+    % }
+    <script>
+        function loadSampleDNA() {
+            document.getElementById("sequence").value = "ATGGCTTTTTAA";
+        }
+        function loadSampleRNA() {
+            document.getElementById("sequence").value = "AUGGCUUUUUAA";
+        }
+    </script>
+</main>
