@@ -13,7 +13,7 @@ RUN cpanm --installdeps .
 ENV MOJO_MODE=production
 
 # Expose application port
-EXPOSE 3000
+EXPOSE 10000
 
 # Start NucleoVerse using Render's assigned port
-CMD ["sh", "-c", "perl script/code_on daemon -l http://0.0.0.0:${PORT:-3000}"]
+CMD ["sh", "-c", "perl script/code_on daemon -l http://0.0.0.0:${PORT:-10000}"]
